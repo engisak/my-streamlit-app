@@ -1,0 +1,174 @@
+<!doctype html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+  <title>AI-MEMS Somalia | Mortality Early Warning Platform</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            display: ["Public Sans"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+  <!-- NAVBAR -->
+  <nav
+    class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 h-16 flex items-center justify-between px-6">
+    <h1 class="font-bold text-lg tracking-tight">
+      AI-MEMS <span class="text-primary">Somalia</span>
+    </h1>
+  </nav>
+
+  <div class="p-6 space-y-6">
+    <!-- KPI CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-bold text-slate-500 uppercase">Mortality Risk</span>
+        <p class="text-3xl font-bold tracking-tight mt-2" id="risk-level">{{RISK_LEVEL}}</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-bold text-slate-500 uppercase">Predicted CDR</span>
+        <p class="text-3xl font-bold tracking-tight mt-2" id="predicted-cdr">{{PREDICTED_CDR}}</p>
+        <span class="text-xs text-slate-500">/10k/day</span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-bold text-slate-500 uppercase">Predicted U5DR</span>
+        <p class="text-3xl font-bold tracking-tight mt-2" id="predicted-u5dr">{{PREDICTED_U5DR}}</p>
+        <span class="text-xs text-slate-500">/10k/day</span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-bold text-slate-500 uppercase">Excess Deaths (Est.)</span>
+        <p class="text-3xl font-bold tracking-tight mt-2" id="excess-deaths">{{EXCESS_DEATHS}}</p>
+      </div>
+    </div>
+
+    <!-- MAP + ALERTS -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div
+        class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col">
+        <div class="p-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-bold flex items-center gap-2">
+            <span class="material-icons text-primary">map</span>
+            Somalia Mortality Risk Map
+          </h3>
+        </div>
+
+        <!-- Map container -->
+        <div id="somalia-map" class="relative flex-1 min-h-[450px] rounded-xl overflow-hidden"></div>
+
+        <!-- Script-ka map-ka -->
+        <script>
+          var map = L.map('somalia-map').setView([5.147, 46.199], 6);
+
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 12,
+            attribution: '© OpenStreetMap contributors'
+          }).addTo(map);
+
+          var somaliaDistricts = {
+            "type": "FeatureCollection",
+            "features": [
+              { "type": "Feature", "properties": { "name": "Banadir" }, "geometry": { "type": "Polygon", "coordinates": [[[45.2, 2.0], [45.5, 2.0], [45.5, 2.2], [45.2, 2.2], [45.2, 2.0]]] } },
+              { "type": "Feature", "properties": { "name": "Hargeisa" }, "geometry": { "type": "Polygon", "coordinates": [[[44.0, 9.5], [44.5, 9.5], [44.5, 10.0], [44.0, 10.0], [44.0, 9.5]]] } }
+              // Add other districts
+            ]
+          };
+
+          var districtData = {
+            "Banadir": { risk: "High", cdr: 0.5, pop: 1500000, u5dr: 0.1, excess: 20 },
+            "Hargeisa": { risk: "Medium", cdr: 0.2, pop: 500000, u5dr: 0.05, excess: 5 }
+          };
+
+          var selectedDistrict = null;
+
+          function getRiskColor(risk) {
+            if (risk === "High") return "#e74c3c";
+            if (risk === "Medium") return "#3498db";
+            if (risk === "Low") return "#27ae60";
+            return "#bdc3c7";
+          }
+
+          function highlightFeature(e) {
+            var layer = e.target;
+            layer.setStyle({ weight: 3, color: "#666", fillOpacity: 0.7 });
+            layer.bringToFront();
+          }
+
+          function resetHighlight(e) {
+            if (selectedDistrict !== e.target) {
+              geojson.resetStyle(e.target);
+            }
+          }
+
+          function onFeatureClick(e) {
+            var name = e.target.feature.properties.name;
+            var data = districtData[name];
+
+            // Update KPI cards
+            document.getElementById("risk-level").innerText = data?.risk || "N/A";
+            document.getElementById("predicted-cdr").innerText = data?.cdr || 0;
+            document.getElementById("predicted-u5dr").innerText = data?.u5dr || 0;
+            document.getElementById("excess-deaths").innerText = data?.excess || 0;
+
+            // Reset all styles
+            geojson.eachLayer(function (layer) { geojson.resetStyle(layer); });
+
+            // Highlight selected district
+            e.target.setStyle({
+              fillColor: getRiskColor(data?.risk),
+              weight: 3,
+              color: "#000",
+              fillOpacity: 0.7
+            });
+
+            selectedDistrict = e.target;
+          }
+
+          function onEachFeature(feature, layer) {
+            var name = feature.properties.name;
+            var data = districtData[name];
+            layer.bindTooltip(`<b>${name}</b><br>Risk: ${data?.risk}<br>CDR: ${data?.cdr}<br>Pop at risk: ${data?.pop}`);
+            layer.on({ mouseover: highlightFeature, mouseout: resetHighlight, click: onFeatureClick });
+          }
+
+          var geojson = L.geoJSON(somaliaDistricts, {
+            style: function (feature) {
+              return { color: "#bdc3c7", weight: 1, fillOpacity: 0.2 };
+            },
+            onEachFeature: onEachFeature
+          }).addTo(map);
+        </script>
+      </div>
+
+      <!-- Alerts & Intervention -->
+    </div>
+  </div>
+</body>
+
+</html>

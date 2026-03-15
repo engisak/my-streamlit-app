@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AI-MEMS Somalia | Mortality Early Warning Platform</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"],
+                    },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <!-- Top Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-4">
+            <div class="bg-primary p-1.5 rounded-lg">
+                <span class="material-icons text-white">analytics</span>
+            </div>
+            <h1 class="font-bold text-lg tracking-tight">
+                AI-MEMS <span class="text-primary">Somalia</span>
+                <span class="hidden md:inline font-normal text-slate-500 ml-2">| Mortality Early Warning Platform</span>
+            </h1>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden lg:flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+                <button class="px-3 py-1 text-sm font-medium bg-white dark:bg-slate-700 shadow-sm rounded">
+                    National
+                </button>
+                <button class="px-3 py-1 text-sm font-medium text-slate-500">Region</button>
+                <button class="px-3 py-1 text-sm font-medium text-slate-500">District</button>
+            </div>
+            <div class="flex items-center gap-2 border-l border-slate-200 dark:border-slate-800 pl-6">
+                <button class="relative p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+                    <span class="material-icons">notifications</span>
+                    <span
+                        class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+                </button>
+                <div class="flex items-center gap-3 ml-2">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-semibold">Dr. A. Farah</p>
+                        <p class="text-[10px] text-slate-500 uppercase">UN Field Admin</p>
+                    </div>
+                    <img alt="User Profile"
+                         class="w-10 h-10 rounded-full border border-primary/20"
+                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHhTUAC8tmVUmXyiEDzF-t_hjhfsCxAegCSPYQQd-j9KIZUlmXU8uAi3MfUXMcPL_vpBbfjNWEOQKrI8JlW6OCYr7eZbMD-Q-DIRE1s_UPXpb7ldgtavggGZfT4GjTsYy1CUXFoRYoN8WRnwKT78RThkIFyfs7KvSSYQ4RQ6xRY8UDfNcOXw8T3yGLvI1VQFK17kbFmE5coC9AaWe4nJomH99dseZkV65FqevzSXtQs4Njb9x52973CBqG1CV1pFrmBtDNx3A2BRo" />
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="flex min-h-[calc(100vh-64px)]">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden md:flex flex-col">
+            <div class="p-6 space-y-6 flex-1">
+                <div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Core Modules</h3>
+                    <nav class="space-y-1">
+                        <a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg font-medium"
+                           href="#overview">
+                            <span class="material-icons text-[20px]">dashboard</span> Overview
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#risk-map">
+                            <span class="material-icons text-[20px]">map</span> Risk Map
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#mortality-forecast">
+                            <span class="material-icons text-[20px]">trending_up</span> Mortality Forecast
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#scenario-simulation">
+                            <span class="material-icons text-[20px]">psychology</span> Scenario Simulation
+                        </a>
+                    </nav>
+                </div>
+                <div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Alerts &amp; Data</h3>
+                    <nav class="space-y-1">
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#alerts">
+                            <span class="material-icons text-[20px]">warning</span> Early Warning
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#data-sources">
+                            <span class="material-icons text-[20px]">database</span> Data Sources
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                           href="#reports">
+                            <span class="material-icons text-[20px]">description</span> Reports
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-200 dark:border-slate-800">
+                <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                   href="#settings">
+                    <span class="material-icons text-[20px]">settings</span> Settings
+                </a>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-6 space-y-6" id="overview">
+            <!-- Filter Bar -->
+            <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm">
+                <div>
+                    <h2 class="font-bold text-xl">Overview: Somalia National Dashboard</h2>
+                    <p class="text-sm text-slate-500">
+                        Updated:
+                        <span id="last-updated">{{ last_updated }}</span>
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <span class="material-icons absolute left-3 top-2.5 text-slate-400 text-sm">
+                            calendar_month
+                        </span>
+                        <input
+                            id="date-range-input"
+                            class="pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-52"
+                            type="text"
+                            value="Oct 2023 - Nov 2023" />
+                    </div>
+                    <button
+                        class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors">
+                        <span class="material-icons text-sm">download</span> Export Data
+                    </button>
+                </div>
+            </div>
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div
+                    class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Mortality Risk</span>
+                        <span
+                            id="kpi-risk-change"
+                            class="flex items-center text-red-500 text-xs font-bold">
+                            <span class="material-icons text-xs">arrow_upward</span>
+                            <span class="ml-0.5">12.4%</span>
+                        </span>
+                    </div>
+                    <div class="flex items-end gap-3">
+                        <p id="kpi-risk-label" class="text-3xl font-bold tracking-tight">
+                            {{ kpis.risk_label or "High" }}
+                        </p>
+                        <div class="flex-1 h-8 pb-1">
+                            <div class="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="kpi-risk-bar" class="bg-red-500 h-full w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-2 uppercase">
+                        Critical threshold exceeded in 5 regions
+                    </p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Predicted CDR</span>
+                        <span class="flex items-center text-orange-500 text-xs font-bold">
+                            <span class="material-icons text-xs">arrow_upward</span> 4.2%
+                        </span>
+                    </div>
+                    <div class="flex items-end gap-3">
+                        <p id="kpi-cdr" class="text-3xl font-bold tracking-tight">
+                            {{ "%.2f"|format(kpis.predicted_cdr) if kpis.predicted_cdr is not none else "0.84" }}
+                        </p>
+                        <span class="text-xs text-slate-500 mb-1">/10k/day</span>
+                    </div>
+                    <div class="mt-2 h-6 flex items-end gap-1">
+                        <div class="w-2 bg-primary/20 h-2 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/20 h-4 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/40 h-3 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/40 h-5 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/60 h-4 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary h-6 rounded-t-sm"></div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Predicted U5DR</span>
+                        <span class="flex items-center text-green-500 text-xs font-bold">
+                            <span class="material-icons text-xs">arrow_downward</span> 2.1%
+                        </span>
+                    </div>
+                    <div class="flex items-end gap-3">
+                        <p id="kpi-u5dr" class="text-3xl font-bold tracking-tight">
+                            {{ "%.2f"|format(kpis.predicted_u5dr) if kpis.predicted_u5dr is not none else "1.92" }}
+                        </p>
+                        <span class="text-xs text-slate-500 mb-1">/10k/day</span>
+                    </div>
+                    <div class="mt-2 h-6 flex items-end gap-1">
+                        <div class="w-2 bg-primary/20 h-5 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/20 h-6 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/40 h-4 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/40 h-3 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary/60 h-2 rounded-t-sm"></div>
+                        <div class="w-2 bg-primary h-3 rounded-t-sm"></div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Excess Deaths (Est.)</span>
+                        <span class="flex items-center text-slate-400 text-xs font-bold">Stable</span>
+                    </div>
+                    <div class="flex items-end gap-3">
+                        <p id="kpi-excess" class="text-3xl font-bold tracking-tight">
+                            {{ "{:,}".format(kpis.excess_deaths) }}
+                        </p>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-2 uppercase">Cumulative for current quarter</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="risk-map">
+                <!-- Map Section -->
+                <div
+                    class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div
+                        class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                        <h3 class="font-bold flex items-center gap-2">
+                            <span class="material-icons text-primary">map</span>
+                            Somalia Mortality Risk Map
+                        </h3>
+                        <div class="flex gap-2">
+                            <span class="flex items-center gap-1 text-[10px]">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Normal
+                            </span>
+                            <span class="flex items-center gap-1 text-[10px]">
+                                <span class="w-2 h-2 rounded-full bg-yellow-500"></span> Alert
+                            </span>
+                            <span class="flex items-center gap-1 text-[10px]">
+                                <span class="w-2 h-2 rounded-full bg-orange-500"></span> Emergency
+                            </span>
+                            <span class="flex items-center gap-1 text-[10px]">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Famine-Risk
+                            </span>
+                        </div>
+                    </div>
+                    <div
+                        class="relative flex-1 min-h-[450px] bg-slate-50 dark:bg-slate-950/50 flex items-center justify-center overflow-hidden">
+                        <img alt="Map of Somalia"
+                             class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale"
+                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAycdpR7Eiwb4EzmBVvFMMoV9WVqA_CJBmcR9DZhzb12QoWuFthgD-SPTeav5M71tT2nhR46Hl7cc1L0rTNVmIdgtpgnqgIE6S7-j4g8419HCC1pIdbBzFtPKQOoG4OEX4fWOUXbekqpBJFrU26XCRdSNgOVDrocAJkg_2pLrFtf9nd2T3EPDnbJ2aFSFUqVJNqvKdBBm61vxA7G-VGxTFGuONK7nx6_Luwuv6Mh-fZ-MJUaFb1V0Gb0rWY582pOyynFGFvaznV75k" />
+                        <!-- Tooltip Mockup -->
+                        <div
+                            id="map-tooltip"
+                            class="relative z-10 p-4 bg-white dark:bg-slate-800 rounded-lg shadow-xl border-l-4 border-red-500 w-48 cursor-pointer">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    id="map-district"
+                                    class="text-xs font-bold text-slate-400 uppercase">Bay District</span>
+                                <span class="material-icons text-red-500 text-sm">warning</span>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Risk:</span>
+                                    <span id="map-risk" class="font-bold text-red-500 uppercase">
+                                        High
+                                    </span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">CDR:</span>
+                                    <span id="map-cdr" class="font-bold">1.2</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Pop. at risk:</span>
+                                    <span id="map-pop" class="font-bold">245k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Heatmap dots (clickable for districts) -->
+                        <div
+                            class="absolute top-1/2 left-1/3 w-24 h-24 bg-red-500/20 rounded-full blur-2xl animate-pulse cursor-pointer"
+                            data-district="Baydhaba"></div>
+                        <div
+                            class="absolute top-1/4 right-1/4 w-32 h-32 bg-orange-500/20 rounded-full blur-2xl animate-pulse cursor-pointer"
+                            data-district="Doolow"></div>
+                        <div
+                            class="absolute bottom-1/4 left-1/2 w-40 h-40 bg-yellow-500/20 rounded-full blur-2xl animate-pulse cursor-pointer"
+                            data-district="Kismaayo"></div>
+                    </div>
+                </div>
+                <!-- Forecast & Alerts Sidebar -->
+                    <div class="space-y-6" id="alerts">
+                    <!-- Alerts -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+                        <h3 class="font-bold mb-4 flex items-center gap-2">
+                            <span class="material-icons text-primary text-lg">notification_important</span>
+                            Early Warning Alerts
+                        </h3>
+                        <div id="alerts-container" class="space-y-3">
+                            <!-- Alerts will be injected here from /api/alerts -->
+                        </div>
+                    </div>
+                    <!-- Intervention Impact -->
+                    <div class="bg-primary text-white rounded-xl shadow-lg p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-white/20 p-2 rounded-lg">
+                                <span class="material-icons">health_and_safety</span>
+                            </div>
+                            <h3 class="font-bold">Intervention Impact</h3>
+                        </div>
+                        <p class="text-xs text-primary-100 mb-4">
+                            Projected life-saving impact of current humanitarian scaling.
+                        </p>
+                        <div class="flex items-baseline gap-2">
+                            <p id="impact-deaths-prevented" class="text-4xl font-bold">4,500</p>
+                            <p class="text-sm opacity-80 uppercase tracking-wide">Deaths Prevented</p>
+                        </div>
+                        <div
+                            class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-[10px] font-semibold uppercase opacity-60">
+                                Confidence Score
+                            </span>
+                            <span id="impact-confidence"
+                                  class="text-xs font-bold px-2 py-0.5 bg-white/20 rounded">88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Forecast and Scenario -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-6">
+                <!-- Mortality Forecast -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                    <div class="flex justify-between items-center mb-6" id="mortality-forecast">
+                        <h3 class="font-bold">Mortality Forecast (30-Day Outlook)</h3>
+                        <div class="flex items-center gap-4 text-[10px]">
+                            <span class="flex items-center gap-1">
+                                <span class="w-2 h-0.5 bg-primary"></span> Historical
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="w-2 h-0.5 bg-primary border-t border-dashed"></span> Forecast
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="w-3 h-2 bg-primary/10"></span> CI (95%)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="h-64 flex items-end justify-between relative">
+                        <!-- Chart Lines Mockup -->
+                        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+                            <!-- Shaded Confidence Area -->
+                            <path
+                                class="text-primary/10"
+                                d="M0 180 Q 50 160, 100 170 T 200 150 T 300 140 T 400 130 L 600 100 L 600 160 L 400 180 T 300 190 T 200 200 T 0 220 Z"
+                                fill="currentColor"></path>
+                            <!-- Solid Historical Line -->
+                            <path
+                                class="text-primary"
+                                d="M0 200 Q 50 180, 100 190 T 200 170 T 300 160 T 400 150"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"></path>
+                            <!-- Dashed Forecast Line -->
+                            <path
+                                class="text-primary"
+                                d="M400 150 L 500 135 L 600 130"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-dasharray="4"
+                                stroke-width="2"></path>
+                            <!-- Vertical Current Time Line -->
+                            <line
+                                class="text-slate-200 dark:text-slate-700"
+                                stroke="currentColor"
+                                stroke-dasharray="2"
+                                x1="400"
+                                x2="400"
+                                y1="0"
+                                y2="100%"></line>
+                        </svg>
+                        <!-- Axis Labels -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 flex justify-between text-[10px] text-slate-400 translate-y-6">
+                            <span>Sep 24</span>
+                            <span>Oct 08</span>
+                            <span>Today</span>
+                            <span>Nov 07</span>
+                            <span>Nov 21</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Scenario Simulation -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                    <div class="flex justify-between items-center mb-6" id="scenario-simulation">
+                        <h3 class="font-bold">Scenario Simulation</h3>
+                        <button id="btn-rerun-models"
+                                class="text-xs font-bold text-primary flex items-center gap-1">
+                            <span class="material-icons text-xs">refresh</span> Rerun Models
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div
+                                class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">
+                                    Optimistic Scenario
+                                </p>
+                                <p class="text-xs mb-3">
+                                    Sustained humanitarian access and above-average Deyr rains.
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span id="optimistic-cdr"
+                                          class="text-lg font-bold text-green-500">0.42 CDR</span>
+                                    <span class="material-icons text-green-500">trending_down</span>
+                                </div>
+                            </div>
+                            <div
+                                class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">
+                                    Pessimistic Scenario
+                                </p>
+                                <p class="text-xs mb-3">
+                                    Conflict escalation and total crop failure in Jubaland.
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span id="pessimistic-cdr"
+                                          class="text-lg font-bold text-red-500">1.84 CDR</span>
+                                    <span class="material-icons text-red-500">trending_up</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col justify-center gap-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] text-slate-500">Rainfall Prob.</span>
+                                    <span id="slider-rainfall-value"
+                                          class="text-[10px] font-bold">45%</span>
+                                </div>
+                                <input id="slider-rainfall"
+                                       type="range"
+                                       min="0"
+                                       max="100"
+                                       value="45"
+                                       class="w-full accent-primary" />
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] text-slate-500">Security Access</span>
+                                    <span id="slider-security-value"
+                                          class="text-[10px] font-bold">62%</span>
+                                </div>
+                                <input id="slider-security"
+                                       type="range"
+                                       min="0"
+                                       max="100"
+                                       value="62"
+                                       class="w-full accent-primary" />
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] text-slate-500">Food Security</span>
+                                    <span id="slider-food-value"
+                                          class="text-[10px] font-bold">31%</span>
+                                </div>
+                                <input id="slider-food"
+                                       type="range"
+                                       min="0"
+                                       max="100"
+                                       value="31"
+                                       class="w-full accent-red-400" />
+                            </div>
+                            <button
+                                id="btn-edit-parameters"
+                                class="w-full mt-2 py-2 border-2 border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-colors">
+                                Edit Parameters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Simple placeholders for Data Sources, Reports, Settings targets -->
+        <section id="data-sources" class="mt-4 p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold mb-2">Data Sources</h3>
+            <p class="text-sm text-slate-500">SMART mortality surveys 2020–2025 and related humanitarian indicators.</p>
+        </section>
+        <section id="reports" class="mt-4 p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold mb-2">Reports</h3>
+            <p class="text-sm text-slate-500">Configure and download analytical summaries and situation reports.</p>
+        </section>
+        <section id="settings" class="mt-4 mb-6 p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold mb-2">Settings</h3>
+            <p class="text-sm text-slate-500">Future area for user preferences, alert thresholds, and export options.</p>
+        </section>
+    </div>
+
+    <script>
+        let selectedDistrict = "{{ default_district }}";
+        let selectedLevel = "national";
+
+        async function fetchAlerts() {
+            try {
+                const res = await fetch("/api/alerts");
+                if (!res.ok) return;
+                const data = await res.json();
+                const container = document.getElementById("alerts-container");
+                container.innerHTML = "";
+                (data.alerts || []).forEach((alert) => {
+                    const level = (alert.level || "").toLowerCase();
+                    let colorClasses =
+                        "bg-slate-50 dark:bg-slate-800/50 border-slate-300 dark:border-slate-600";
+                    if (level.includes("red")) {
+                        colorClasses =
+                            "bg-red-50 dark:bg-red-900/10 border-red-500";
+                    } else if (level.includes("high")) {
+                        colorClasses =
+                            "bg-orange-50 dark:bg-orange-900/10 border-orange-500";
+                    }
+                    const div = document.createElement("div");
+                    div.className = `p-3 border-l-4 rounded-r-lg ${colorClasses}`;
+                    div.innerHTML = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[10px] font-bold uppercase">${alert.level}</span>
+                            <span class="text-[10px] text-slate-400">${alert.issued_hours_ago}h ago</span>
+                        </div>
+                        <p class="text-sm font-semibold">${alert.type} - ${alert.district}</p>
+                        <p class="text-xs text-slate-500">${alert.message}</p>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (e) {
+                // Swallow errors in UI
+            }
+        }
+
+        function parseDateRange() {
+            const input = document.getElementById("date-range-input");
+            const value = (input.value || "").trim();
+            // Expected format: "Oct 2023 - Nov 2023"
+            const parts = value.split("-").map((p) => p.trim());
+            const monthMap = {
+                Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
+                Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
+            };
+
+            function parseSide(side) {
+                const [monStr, yearStr] = side.split(" ").filter(Boolean);
+                const mon = monthMap[monStr?.slice(0, 3)] || 1;
+                const year = Number(yearStr) || new Date().getFullYear();
+                return { month: mon, year };
+            }
+
+            if (parts.length === 2) {
+                const start = parseSide(parts[0]);
+                const end = parseSide(parts[1]);
+                return { start, end };
+            }
+            const now = new Date();
+            const current = { month: now.getMonth() + 1, year: now.getFullYear() };
+            return { start: current, end: current };
+        }
+
+        function updateSliderLabels() {
+            const rainfall = document.getElementById("slider-rainfall");
+            const rainfallValue = document.getElementById("slider-rainfall-value");
+            const security = document.getElementById("slider-security");
+            const securityValue = document.getElementById("slider-security-value");
+            const food = document.getElementById("slider-food");
+            const foodValue = document.getElementById("slider-food-value");
+
+            [rainfall, security, food].forEach((slider) => {
+                slider.addEventListener("input", () => {
+                    if (slider === rainfall) rainfallValue.textContent = `${slider.value}%`;
+                    if (slider === security) securityValue.textContent = `${slider.value}%`;
+                    if (slider === food) foodValue.textContent = `${slider.value}%`;
+                });
+            });
+        }
+
+        function setupScopeButtons() {
+            const buttons = document.querySelectorAll("[data-scope]");
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    buttons.forEach((b) => {
+                        b.classList.remove("bg-white", "dark:bg-slate-700", "shadow-sm");
+                        b.classList.add("text-slate-500");
+                    });
+                    btn.classList.add("bg-white", "dark:bg-slate-700", "shadow-sm");
+                    btn.classList.remove("text-slate-500");
+                    selectedLevel = btn.getAttribute("data-scope") || "national";
+                });
+            });
+        }
+
+        async function runScenario(baselineRisk) {
+            // Simple scenario engine based on baseline risk
+            const optimisticRisk = Math.max(0, baselineRisk * 0.5);
+            const pessimisticRisk = Math.min(1, baselineRisk * 1.5);
+
+            const optimisticCdr = optimisticRisk * 2; // scale factor for display
+            const pessimisticCdr = pessimisticRisk * 4;
+
+            document.getElementById("optimistic-cdr").textContent =
+                `${optimisticCdr.toFixed(2)} CDR`;
+            document.getElementById("pessimistic-cdr").textContent =
+                `${pessimisticCdr.toFixed(2)} CDR`;
+
+            const deathsPrevented = Math.round((baselineRisk - optimisticRisk) * 80000);
+            if (!Number.isNaN(deathsPrevented) && deathsPrevented > 0) {
+                document.getElementById("impact-deaths-prevented").textContent =
+                    deathsPrevented.toLocaleString();
+            }
+            const confidence = Math.round((1 - (pessimisticRisk - optimisticRisk)) * 100);
+            if (!Number.isNaN(confidence)) {
+                document.getElementById("impact-confidence").textContent = `${confidence}%`;
+            }
+        }
+
+        async function refreshKpis() {
+            const { start, end } = parseDateRange();
+
+            try {
+                const res = await fetch("/api/predict_district", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        district: selectedDistrict,
+                        start,
+                        end,
+                    }),
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                const result = data.result || {};
+                const cdr = result.predicted_cdr;
+                const u5dr = result.predicted_u5dr;
+                const riskLabel = result.risk_label;
+                const riskScore = result.risk_score ?? 0;
+
+                if (typeof cdr === "number") {
+                    document.getElementById("kpi-cdr").textContent = cdr.toFixed(2);
+                    document.getElementById("map-cdr").textContent = cdr.toFixed(2);
+                }
+                if (typeof u5dr === "number") {
+                    document.getElementById("kpi-u5dr").textContent = u5dr.toFixed(2);
+                }
+                if (riskLabel) {
+                    document.getElementById("kpi-risk-label").textContent = riskLabel;
+                    document.getElementById("map-risk").textContent = riskLabel;
+                }
+                if (typeof riskScore === "number") {
+                    const bar = document.getElementById("kpi-risk-bar");
+                    const pct = Math.min(100, Math.max(5, Math.round(riskScore * 100)));
+                    bar.style.width = `${pct}%`;
+                }
+
+                document.getElementById("last-updated").textContent = `${start.month}/${start.year} - ${end.month}/${end.year}`;
+
+                runScenario(riskScore || 0);
+            } catch (e) {
+                // Silent fail
+            }
+        }
+
+        function setupExportButton() {
+            const btn = document.querySelector("[data-export]");
+            if (!btn) return;
+            btn.addEventListener("click", () => {
+                const { start, end } = parseDateRange();
+                const params = new URLSearchParams({
+                    level: selectedLevel,
+                    district: selectedDistrict || "",
+                    start_year: String(start.year),
+                    start_month: String(start.month),
+                    end_year: String(end.year),
+                    end_month: String(end.month),
+                });
+                window.location.href = `/export?${params.toString()}`;
+            });
+        }
+
+        function setupMapInteractions() {
+            // Tooltip click cycles a few key districts
+            const tooltip = document.getElementById("map-tooltip");
+            const districts = ["Baydhaba", "Doolow", "Kismaayo"];
+            tooltip.addEventListener("click", () => {
+                const current = selectedDistrict;
+                const idx = districts.indexOf(current);
+                const next = districts[(idx + 1) % districts.length];
+                selectedDistrict = next;
+                document.getElementById("map-district").textContent = next;
+                refreshKpis();
+            });
+
+            // Heatmap dots choose a specific district
+            document
+                .querySelectorAll('[data-district]')
+                .forEach((el) => {
+                    el.addEventListener("click", () => {
+                        const d = el.getAttribute("data-district");
+                        if (!d) return;
+                        selectedDistrict = d;
+                        document.getElementById("map-district").textContent = d;
+                        refreshKpis();
+                    });
+                });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateSliderLabels();
+            setupScopeButtons();
+            setupExportButton();
+            fetchAlerts();
+            refreshKpis();
+            setupMapInteractions();
+
+            document
+                .getElementById("btn-rerun-models")
+                .addEventListener("click", () => {
+                    refreshKpis();
+                });
+
+            document
+                .getElementById("btn-edit-parameters")
+                .addEventListener("click", () => {
+                    refreshKpis();
+                });
+        });
+    </script>
+</body>
+</html>
+
